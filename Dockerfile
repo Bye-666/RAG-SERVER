@@ -7,7 +7,7 @@
 # ========================================
 # 阶段 1：构建阶段
 # ========================================
-FROM eclipse-temurin:17-jdk-alpine AS builder
+FROM eclipse-temurin:17-jdk AS builder
 
 # 设置工作目录
 WORKDIR /build
@@ -29,10 +29,10 @@ RUN ./mvnw clean package -DskipTests -B
 # ========================================
 # 阶段 2：运行阶段
 # ========================================
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:17-jre
 
-# 安装必要工具
-RUN apk add --no-cache curl tzdata
+# 安装必要工具（使用 apt-get，因为是 Ubuntu 基础）
+RUN apt-get update && apt-get install -y curl tzdata && rm -rf /var/lib/apt/lists/*
 
 # 设置时区
 ENV TZ=Asia/Shanghai
