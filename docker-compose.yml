@@ -220,6 +220,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    volumes:
+      # 挂载数据目录（持久化上传文件）
+      - ./data:/app/data
+    dns:
+      - 8.8.8.8
+      - 114.114.114.114
+    user: root
     environment:
       # Spring 配置
       SPRING_PROFILES_ACTIVE: prod
