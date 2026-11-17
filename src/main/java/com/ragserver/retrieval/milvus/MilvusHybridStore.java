@@ -668,17 +668,28 @@ public class MilvusHybridStore {
         long startTime = System.currentTimeMillis();
 
         // 0. 确保Collection存在（自动创建）
+        log.info("检查自动创建配置：auto-create={}, collection={}",
+                 properties.isAutoCreateCollection(), properties.getCollectionName());
+
         if (properties.isAutoCreateCollection()) {
             String collectionName = properties.getCollectionName();
-            if (!hasCollection(collectionName)) {
+            boolean exists = hasCollection(collectionName);
+            log.info("Collection存在性检查：collection={}, exists={}", collectionName, exists);
+
+            if (!exists) {
                 log.info("Collection不存在，开始自动创建：{}", collectionName);
                 try {
                     createCollectionIfNotExists(collectionName);
+                    log.info("Collection创建成功：{}", collectionName);
                 } catch (Exception e) {
                     log.error("自动创建Collection失败：{}", collectionName, e);
                     throw new RuntimeException("自动创建Collection失败", e);
                 }
+            } else {
+                log.info("Collection已存在，跳过创建：{}", collectionName);
             }
+        } else {
+            log.warn("自动创建Collection已禁用");
         }
 
         // 1. 批量生成Dense向量
