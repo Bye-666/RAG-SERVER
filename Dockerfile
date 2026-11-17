@@ -9,22 +9,25 @@
 # ========================================
 FROM eclipse-temurin:17-jdk AS builder
 
+# 安装 Maven
+RUN apt-get update && \
+    apt-get install -y maven && \
+    rm -rf /var/lib/apt/lists/*
+
 # 设置工作目录
 WORKDIR /build
 
 # 复制 Maven 配置文件
 COPY pom.xml .
-COPY .mvn .mvn
-COPY mvnw .
 
 # 下载依赖（利用 Docker 缓存）
-RUN ./mvnw dependency:go-offline -B
+RUN mvn dependency:go-offline -B || true
 
 # 复制源代码
 COPY src ./src
 
 # 构建应用（跳过测试以加快构建）
-RUN ./mvnw clean package -DskipTests -B
+RUN mvn clean package -DskipTests -B
 
 # ========================================
 # 阶段 2：运行阶段
@@ -39,7 +42,7 @@ ENV TZ=Asia/Shanghai
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
 # 创建应用用户（安全实践）
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+RUN groupadd -r appgroup && useradd -r -g appgroup appuser
 
 # 设置工作目录
 WORKDIR /app

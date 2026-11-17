@@ -21,10 +21,12 @@ server:
 # Spring配置
 # ========================================
 spring:
-  # 数据源配置（SQLite）
+  # 数据源配置（MySQL - 生产环境使用容器内 MySQL）
   datasource:
-    url: jdbc:sqlite:./data/db/rag_server_prod.db
-    driver-class-name: org.sqlite.JDBC
+    url: jdbc:mysql://${MYSQL_HOST:mysql}:${MYSQL_PORT:3306}/rag_server?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:raguser}
+    password: ${MYSQL_PASSWORD:ragpassword}
     hikari:
       minimum-idle: 5
       maximum-pool-size: 20
@@ -41,9 +43,7 @@ spring:
         jdbc:
           batch_size: 20
         cache:
-          use_second_level_cache: true
-          region:
-            factory_class: org.hibernate.cache.jcache.JCacheRegionFactory
+          use_second_level_cache: false
 
   # 文件上传配置
   servlet:
