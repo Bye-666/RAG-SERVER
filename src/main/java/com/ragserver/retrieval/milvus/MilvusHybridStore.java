@@ -340,12 +340,12 @@ public class MilvusHybridStore {
         log.info("开始插入{}个文档", documents.size());
 
         // 0. 确保Collection存在（自动创建）
-        if (properties.isAutoCreateCollection()) {
+        if (Boolean.TRUE.equals(properties.getAutoCreateCollection())) {
             String collectionName = properties.getCollectionName();
             if (!hasCollection(collectionName)) {
                 log.info("Collection不存在，开始自动创建：{}", collectionName);
                 try {
-                    createCollectionIfNotExists(collectionName);
+                    createCollection(collectionName);
                 } catch (Exception e) {
                     log.error("自动创建Collection失败：{}", collectionName, e);
                     throw new RuntimeException("自动创建Collection失败", e);
@@ -669,9 +669,9 @@ public class MilvusHybridStore {
 
         // 0. 确保Collection存在（自动创建）
         log.info("检查自动创建配置：auto-create={}, collection={}",
-                 properties.isAutoCreateCollection(), properties.getCollectionName());
+                 properties.getAutoCreateCollection(), properties.getCollectionName());
 
-        if (properties.isAutoCreateCollection()) {
+        if (Boolean.TRUE.equals(properties.getAutoCreateCollection())) {
             String collectionName = properties.getCollectionName();
             boolean exists = hasCollection(collectionName);
             log.info("Collection存在性检查：collection={}, exists={}", collectionName, exists);
@@ -679,7 +679,7 @@ public class MilvusHybridStore {
             if (!exists) {
                 log.info("Collection不存在，开始自动创建：{}", collectionName);
                 try {
-                    createCollectionIfNotExists(collectionName);
+                    createCollection(collectionName);
                     log.info("Collection创建成功：{}", collectionName);
                 } catch (Exception e) {
                     log.error("自动创建Collection失败：{}", collectionName, e);

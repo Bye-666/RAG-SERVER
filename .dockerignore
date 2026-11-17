@@ -3,9 +3,9 @@
 # ========================================
 # 排除不需要复制到 Docker 镜像的文件
 
-# Maven 编译产物
-target/
-!target/rag-server-*.jar
+# Maven 编译产物（保留 target/*.jar）
+target/*
+!target/*.jar
 
 # Git
 .git/

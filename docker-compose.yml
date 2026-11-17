@@ -219,7 +219,7 @@ services:
     container_name: rag-server
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.fast
     volumes:
       # 挂载数据目录（持久化上传文件）
       - ./data:/app/data
