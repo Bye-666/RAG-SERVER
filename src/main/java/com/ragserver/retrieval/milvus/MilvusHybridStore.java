@@ -667,6 +667,20 @@ public class MilvusHybridStore {
         log.info("开始批量Upsert：{}个文档", documents.size());
         long startTime = System.currentTimeMillis();
 
+        // 0. 确保Collection存在（自动创建）
+        if (properties.isAutoCreateCollection()) {
+            String collectionName = properties.getCollectionName();
+            if (!hasCollection(collectionName)) {
+                log.info("Collection不存在，开始自动创建：{}", collectionName);
+                try {
+                    createCollectionIfNotExists(collectionName);
+                } catch (Exception e) {
+                    log.error("自动创建Collection失败：{}", collectionName, e);
+                    throw new RuntimeException("自动创建Collection失败", e);
+                }
+            }
+        }
+
         // 1. 批量生成Dense向量
         List<String> texts = documents.stream()
             .map(Document::getText)
