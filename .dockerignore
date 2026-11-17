@@ -1,0 +1,51 @@
+# ========================================
+# .dockerignore
+# ========================================
+# 排除不需要复制到 Docker 镜像的文件
+
+# Maven 编译产物
+target/
+!target/rag-server-*.jar
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# 日志
+*.log
+logs/
+
+# 数据目录
+data/
+
+# 测试
+src/test/
+
+# 文档
+*.md
+docs/
+
+# 配置文件（运行时通过环境变量或挂载提供）
+.env
+.env.*
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude 配置
+.claude/
+.agents/
