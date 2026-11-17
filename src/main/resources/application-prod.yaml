@@ -90,7 +90,7 @@ management:
 milvus:
   uri: ${MILVUS_URI:http://milvus-server:19530}
   collection-name: rag_knowledge_hub
-  auto-create-collection: false
+  auto-create-collection: true
 
 # ========================================
 # RAG业务配置
