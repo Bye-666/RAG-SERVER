@@ -1,19 +1,57 @@
 # RAG-SERVER
 
-基于 Spring Boot 3.4 和 Spring AI 1.0.0 的企业级 RAG（检索增强生成）框架
+**基于 Spring Boot 3.4 和 Spring AI 1.0.0 的企业级 RAG（检索增强生成）原型实现**
 
 [![Java](https://img.shields.io/badge/Java-17+-orange.svg)](https://www.oracle.com/java/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.1-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> 💼 **项目背景**：这是一个用于求职展示的 RAG 基础原型，演示了如何使用 vibe coding（Claude Code）快速构建生产级 AI 应用。
+> 
+> 本项目基于我 4 年实际开发经验，结合 Java 后端能力、AIGC 大模型应用经验和容器运维实践，通过 Claude Code 进行协作开发，实现了从 0 到 1 的完整 RAG 系统。
+>
+> 🔄 **为什么用 Java 重写**：简历中的 RAG 原型最初使用 Python（LangChain + FastAPI）实现，本项目用 Java 重新实现有以下考虑：
+> - **展示 Java 后端能力**：Spring Boot 生态、依赖注入、事务管理等企业级开发经验
+> - **技术栈多样性**：证明可以在不同技术栈间切换，理解底层原理而非框架绑定
+> - **生产环境适配**：Java 在企业级应用中的成熟度和运维体系更完善
+> - **Spring AI 实践**：探索 Spring 官方 AI 框架，对比 LangChain 的设计差异
+>
+> 📦 **代码仓库**：https://github.com/Bye-666/RAG-SERVER.git
+
 ---
 
-## 🤖 Claude Code 开发团队
+## 🤖 Vibe Coding 开发实践
+
+本项目是 **vibe coding（人机协作编程）** 的实际应用案例，展示了如何使用 Claude Code 快速构建复杂的 AI 应用。
+
+### 什么是 Vibe Coding？
+
+Vibe Coding 是一种新型的编程范式，通过 AI 助手（如 Claude Code）与开发者的深度协作，实现：
+- 🚀 **快速原型验证**：从想法到可运行代码，小时级交付
+- 🏗️ **架构设计协作**：AI 辅助进行技术选型和架构决策
+- 📝 **文档自动生成**：代码、注释、文档三位一体
+- 🧪 **测试驱动开发**：自动生成单元测试和集成测试
+- 🔄 **持续迭代优化**：快速响应需求变化和技术调整
+
+### 本项目的 Vibe Coding 实践
+
+**开发模式**：采用 **Agent Teams** 模式，模拟 3 人协作团队
+- 🎯 **TaskArchitect**（架构师）：负责需求分析、架构设计、任务分解
+- 💻 **BackendDev**（后端开发）：实现业务逻辑、编写测试代码
+- 🔍 **CodeReviewer**（代码审查）：代码质量检查、性能优化建议
+
+**开发周期**：通过 53 个结构化任务，分 10 个阶段完成（详见 [PROGRESS.md](PROGRESS.md)）
+
+**协作方式**：
+1. 通过 `CLAUDE.md` 和 `.claude/team-config.md` 定义团队规则
+2. 使用 `PROGRESS.md` 追踪开发进度和技术决策
+3. 通过自然语言对话进行需求澄清和代码生成
+4. AI 自动生成代码、测试、文档，人类进行验证和调整
 
 <details>
-<summary><b>📋 点击查看：启动 3 人协作开发模式</b></summary>
+<summary><b>📋 点击查看：如何启动团队协作模式</b></summary>
 
-本项目使用 **Agent Teams** 模式开发。在新会话中复制粘贴以下内容启动团队：
+在新的 Claude Code 会话中复制粘贴以下内容：
 
 ```
 启动 RAG-SERVER 开发团队：
@@ -23,17 +61,11 @@
 - 以 TaskArchitect 身份开始工作
 ```
 
-**也可以直接复制**: `.claude/TEAM_PROMPT.txt`
-
-**团队配置**：
+**相关配置文件**：
 - `.claude/team-config.md` - 团队协作规则和流程
-- `.claude/agents/task-architect.md` - TaskArchitect 职责定义
-- `.claude/agents/backend-dev.md` - BackendDev 职责定义
-- `.claude/agents/code-reviewer.md` - CodeReviewer 职责定义
-
-**状态追踪**：
-- `PROGRESS.md` - 开发进度看板（最重要）
-- `docs/TECH_NOTES.md` - 技术难点记录
+- `.claude/agents/` - 各角色职责定义
+- `PROGRESS.md` - 开发进度看板
+- `CLAUDE.md` - Claude Code 工作指南
 
 </details>
 
@@ -55,11 +87,27 @@
 
 所有核心功能已实现并通过测试验证，代码已完成部署前优化，可用于生产环境部署。
 
+**项目亮点**：
+- ✅ **完整的 RAG 实现**：混合检索（Dense + Sparse）+ 文档摄取 + 元数据管理
+- ✅ **MCP 协议集成**：4 个标准化工具，可与 Claude Desktop/CLI 无缝对接
+- ✅ **生产级代码质量**：单元测试 + 集成测试，覆盖核心流程
+- ✅ **容器化部署**：Docker Compose 一键启动所有依赖服务
+- ✅ **完善的文档**：架构设计、开发指南、故障排查全覆盖
+
+**技术价值展示**：
+1. **Spring Boot 生态实践**：依赖注入、配置管理、AOP、事务管理
+2. **Spring AI 抽象层应用**：统一的 LLM/Embedding 接口，便于切换提供商
+3. **Milvus 混合检索**：直接使用 SDK 实现 Dense + Sparse 双路检索
+4. **文档处理 Pipeline**：PDF 解析、递归切分、元数据增强、批量向量化
+5. **MCP 协议集成**：Function Calling 机制实现工具注册和调用
+6. **容器化部署**：Milvus、MySQL、Redis 等服务的编排和配置
+
 **最新更新（2026-11-17）**：
 - ✅ 修复所有编译错误和警告
 - ✅ 数据库结构优化（删除冗余表和字段）
 - ✅ 代码清理（删除临时文件和未完成功能）
 - ✅ 部署前质量审计通过
+- ✅ 更新文档，突出求职展示定位
 
 ### 开发进度
 
@@ -94,6 +142,34 @@
 
 ## 🚀 快速开始
 
+### ⚡ 3 分钟快速体验
+
+```bash
+# 1. 克隆项目
+git clone https://github.com/Bye-666/RAG-SERVER.git
+cd RAG-SERVER
+
+# 2. 配置 API Key
+export DASHSCOPE_API_KEY="sk-your-api-key-here"  # Linux/Mac
+# Windows PowerShell: $env:DASHSCOPE_API_KEY="sk-your-api-key-here"
+
+# 3. 一键启动（Docker + 应用）
+docker-compose up -d && mvn spring-boot:run
+
+# 4. 验证服务（等待约 30 秒后访问）
+curl http://localhost:8080/actuator/health
+```
+
+**访问地址**：
+- 应用健康检查：http://localhost:8080/actuator/health
+- Milvus 管理界面：http://localhost:8000
+- API 文档：http://localhost:8080/swagger-ui.html
+
+---
+
+<details>
+<summary><b>📖 展开查看：详细安装步骤</b></summary>
+
 ### 前置要求
 
 - **JDK 17+**（推荐使用 Eclipse Temurin 或 Oracle JDK）
@@ -101,12 +177,12 @@
 - **Docker & Docker Compose**（用于运行 Milvus、MySQL、Redis 等服务）
 - **DashScope API Key**（从[阿里云百炼平台](https://bailian.console.aliyun.com/)获取）
 
-### 安装步骤
+### 详细步骤
 
 #### 1. 克隆仓库
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Bye-666/RAG-SERVER.git
 cd RAG-SERVER
 ```
 
@@ -163,7 +239,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=prod
 - **健康检查**：http://localhost:8080/actuator/health
 - **应用信息**：http://localhost:8080/actuator/info
 - **性能指标**：http://localhost:8080/actuator/metrics
-- **API 文档**：http://localhost:8080/swagger-ui.html ✨
+- **API 文档**：http://localhost:8080/swagger-ui.html
 
 **可视化管理界面**：
 - **Milvus Attu**（向量数据库管理）：http://localhost:8000
@@ -202,6 +278,8 @@ mvn spring-boot:run -Dspring-boot.run.profiles=prod
   # Port: 6379
   # 无密码
   ```
+
+</details>
 
 ## 📁 项目结构
 
@@ -497,14 +575,30 @@ docker-compose exec mysql mysql -uraguser -pragpassword -e "SHOW DATABASES;"
 
 ## 📚 文档资源
 
-- [CLAUDE.md](CLAUDE.md) - Claude Code 工作指南
+- [CLAUDE.md](CLAUDE.md) - Claude Code 工作指南（如何使用 vibe coding 开发本项目）
 - [DEV_SPEC.md](DEV_SPEC.md) - 完整的 53 个开发任务和架构设计
+- [PROGRESS.md](PROGRESS.md) - 开发进度追踪和技术决策记录
+- [docs/TECH_NOTES.md](docs/TECH_NOTES.md) - 技术难点和解决方案记录
 - [API 文档](docs/API.md) - REST API 接口文档（待完善）
 - [部署指南](docs/DEPLOYMENT.md) - 生产环境部署说明（待完善）
 
+**推荐阅读顺序**（了解 vibe coding 开发过程）：
+1. `README.md`（本文件）- 项目概览
+2. `PROGRESS.md` - 查看完整的开发历程和决策记录
+3. `DEV_SPEC.md` - 理解架构设计和任务分解
+4. `CLAUDE.md` - 学习如何用 Claude Code 协作开发
+
 ## 🤝 贡献指南
 
-欢迎贡献代码！请遵循以下流程：
+本项目主要用于个人求职展示，但欢迎任何形式的交流和建议！
+
+如果你对本项目感兴趣，可以：
+- 🌟 给项目一个 Star
+- 🐛 提交 Issue 反馈问题或建议
+- 💡 Fork 项目进行自己的实践和改进
+- 📧 联系我交流 vibe coding 开发经验
+
+**如需贡献代码，请遵循以下流程**：
 
 1. Fork 本仓库
 2. 创建特性分支（`git checkout -b feature/AmazingFeature`）
@@ -527,14 +621,22 @@ docker-compose exec mysql mysql -uraguser -pragpassword -e "SHOW DATABASES;"
 
 ## 📮 联系方式
 
-- 项目主页: [GitHub Repository](#)
-- 问题反馈: [Issues](#)
-- 技术文档: [Wiki](#)
+**开发者**：Bye-666  
+**项目仓库**：https://github.com/Bye-666/RAG-SERVER.git  
+**问题反馈**：[GitHub Issues](https://github.com/Bye-666/RAG-SERVER/issues)
+
+**关于作者**：
+- 💼 **4 年实际开发经验**，熟悉 Java 和 Python 技术栈
+- 🤖 **AIGC 大模型应用经验**，擅长 RAG、Agent、Prompt Engineering
+- 🐳 **容器化运维经验**，熟悉 Docker、K8s、微服务架构
+- 🚀 **Vibe Coding 实践者**，使用 Claude Code 快速验证和实现技术方案
+
+如果你对本项目或 vibe coding 开发模式感兴趣，欢迎交流探讨！
 
 ---
 
 **版本**: 1.0.0  
-**最后更新**: 2026-11-10  
-**维护者**: RAG-SERVER 开发团队
+**最后更新**: 2025-01-19  
+**开发方式**: Vibe Coding（Claude Code 协作开发）
 
 **⭐ 如果这个项目对你有帮助，请给一个 Star！**
