@@ -356,6 +356,7 @@ public class DocumentService {
 
             // 2. 从Milvus查询chunks
             String filter = String.format("id like \"%s%%\"", fileName.replace("\"", "\\\""));
+            log.info("查询Milvus - fileName: {}, filter: {}", fileName, filter);
 
             QueryReq queryReq = QueryReq.builder()
                     .collectionName(collectionName)
@@ -366,6 +367,7 @@ public class DocumentService {
 
             QueryResp queryResp = milvusClient.query(queryReq);
             List<QueryResp.QueryResult> results = queryResp.getQueryResults();
+            log.info("Milvus查询结果数量: {}", results.size());
 
             // 3. 转换为ChunkInfo
             List<ChunkInfo> chunks = new ArrayList<>();
